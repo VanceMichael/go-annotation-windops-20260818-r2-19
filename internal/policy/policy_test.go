@@ -179,6 +179,7 @@ func TestIdempotencyScopeIncludesTenantMethodAndPath(t *testing.T) {
 }
 func TestOptimisticVersionRejectsStaleWriter(t *testing.T) {
 	ctx := baseline()
+	check(t).allowed(EvaluateOptimisticVersionMatches(ctx))
 	ctx.ExpectedVersion--
 	checkDenied(t, "version_conflict").denied(EvaluateOptimisticVersionMatches(ctx))
 }
